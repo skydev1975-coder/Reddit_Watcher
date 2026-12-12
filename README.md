@@ -4,7 +4,7 @@ Clean up Reddit. Mute what you never want to see. Free, no account, nothing leav
 Works in Chrome, Edge, Brave, Opera and Firefox, on both new and old Reddit.
 
 ## What it does
-- **Mute subreddits, users and words.** Muted posts vanish from your feed, search and r/all
+- **Mute subreddits, users and words.** Muted posts vanish from your feeds and r/all
 - **Hide comments from muted users,** not just their posts
 - **Hide promoted posts** (ads in your feed)
 - **Hide NSFW posts**
@@ -16,7 +16,7 @@ Works in Chrome, Edge, Brave, Opera and Firefox, on both new and old Reddit.
 Opening a post directly always shows it, even if its subreddit is muted.
 
 ## Install (for testing)
-1. Unzip `Reddit_Watcher_v3.0.zip`
+1. Unzip `Reddit_Watcher_v3.0.1.zip`
 2. Chrome: open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked**, and pick the folder
 3. Firefox: open `about:debugging`, click **This Firefox**, then **Load Temporary Add-on**, and pick `manifest.json`
 

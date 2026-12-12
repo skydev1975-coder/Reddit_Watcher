@@ -2,7 +2,10 @@
 // Everything happens on the page you're viewing. Nothing is sent anywhere.
 (function () {
   let S = RW.DEFAULTS.settings, M = RW.DEFAULTS.mutes;
-  let pageCount = 0, newHidden = 0, timer = null, saveTimer = null;
+  let pageCount = 0, lastSent = -1, newHidden = 0, timer = null, saveTimer = null, observer = null;
+  // After the extension updates or reloads, this old copy loses its connection: stop quietly.
+  const alive = () => { try { return !!(chrome.runtime && chrome.runtime.id); } catch { return false; } };
+  function shutdown() { if (observer) observer.disconnect(); clearTimeout(timer); clearTimeout(saveTimer); }
   const counted = new WeakSet();
   const style = document.createElement("style");
   style.id = "rw-rules";
@@ -118,6 +121,7 @@
 
   // ---------- main pass
   function scan() {
+    if (!alive()) { shutdown(); return; }
     if (!document.documentElement) return;
     document.documentElement.classList.toggle("rw-postpage", isPostPage());
     pageCount = 0;
@@ -139,7 +143,10 @@
       hide(el, el, reason, "comment");
     }
 
-    chrome.runtime.sendMessage({ type: "rw-count", count: pageCount }).catch(() => {});
+    if (pageCount !== lastSent) {
+      lastSent = pageCount;
+      try { chrome.runtime.sendMessage({ type: "rw-count", count: pageCount }).catch(() => {}); } catch { shutdown(); }
+    }
     if (newHidden) { clearTimeout(saveTimer); saveTimer = setTimeout(saveStats, 2000); }
   }
 
@@ -159,7 +166,7 @@
 
   async function saveStats() {
     const n = newHidden; newHidden = 0;
-    if (!n) return;
+    if (!n || !alive()) return;
     const s = await chrome.storage.local.get("stats");
     const stats = Object.assign({ total: 0 }, s.stats);
     stats.total += n;
@@ -169,6 +176,7 @@
 
   // ---------- muting from the page
   async function mute(kind, value, label) {
+    if (!alive()) { toast("Reddit Watcher was updated. Refresh this page."); return; }
     const s = await chrome.storage.local.get("mutes");
     const m = Object.assign({ subs: [], users: [], words: [] }, s.mutes);
     if (!m[kind].includes(value)) m[kind].push(value);
@@ -214,7 +222,8 @@
     (document.head || document.documentElement).appendChild(style);
     const start = () => {
       scan();
-      new MutationObserver(soon).observe(document.body, { childList: true, subtree: true });
+      observer = new MutationObserver(soon);
+      observer.observe(document.body, { childList: true, subtree: true });
     };
     if (document.body) start(); else document.addEventListener("DOMContentLoaded", start, { once: true });
   });
