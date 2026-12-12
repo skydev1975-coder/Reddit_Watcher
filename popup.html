@@ -11,53 +11,21 @@
     <img src="icons/icon48.png" alt="" class="logo">
     <div class="titles">
       <h1>Reddit Watcher</h1>
-      <div id="status" class="status">Loading…</div>
+      <div id="status" class="status"></div>
     </div>
-    <div class="head-btns">
-      <button id="pause" class="btn">Pause</button>
-      <button id="check" class="btn accent">Check now</button>
-    </div>
+    <label class="switch big" title="Turn filtering on or off">
+      <input type="checkbox" id="enabled"><span></span>
+    </label>
   </header>
 
-  <div id="notice" class="notice hidden">
-    <span id="noticeText"></span>
-    <button id="noticeBtn" class="btn accent small"></button>
-  </div>
-
   <nav class="tabs">
-    <button data-tab="found" class="active">Found <span id="unreadCount" class="count"></span></button>
-    <button data-tab="watch">Watch <span id="watchCount" class="count dim"></span></button>
-    <button data-tab="mute">Mute <span id="muteCount" class="count dim"></span></button>
+    <button data-tab="mute" class="active">Mute <span id="muteCount" class="count dim"></span></button>
+    <button data-tab="filters">Filters</button>
     <button data-tab="settings">Settings</button>
   </nav>
 
-  <!-- FOUND -->
-  <section id="tab-found" class="tab active">
-    <div class="toolbar">
-      <input id="filter" class="field grow" placeholder="Filter found posts">
-      <button id="readAll" class="btn small">Mark all read</button>
-      <button id="clearFound" class="btn small">Clear</button>
-    </div>
-    <div id="foundList" class="list"></div>
-  </section>
-
-  <!-- WATCH -->
-  <section id="tab-watch" class="tab">
-    <div class="seg" id="addType">
-      <button data-type="sub" class="on">Subreddit</button>
-      <button data-type="user">User</button>
-      <button data-type="search">Search Reddit</button>
-    </div>
-    <div class="toolbar">
-      <input id="addName" class="field grow" placeholder="e.g. pcgaming">
-      <button id="addWatch" class="btn accent">Add</button>
-    </div>
-    <div id="watchList" class="list"></div>
-  </section>
-
   <!-- MUTE -->
-  <section id="tab-mute" class="tab">
-    <div id="pageHidden" class="hint hidden"></div>
+  <section id="tab-mute" class="tab active">
     <div class="group" data-kind="subs">
       <h3>Subreddits</h3>
       <div class="toolbar"><input class="field grow" placeholder="e.g. memes"><button class="btn accent">Mute</button></div>
@@ -73,27 +41,31 @@
       <div class="toolbar"><input class="field grow" placeholder="e.g. spoiler"><button class="btn accent">Mute</button></div>
       <div class="chips"></div>
     </div>
-    <label class="check"><input type="checkbox" id="hideOnReddit"> Hide muted posts while browsing Reddit</label>
-    <label class="check"><input type="checkbox" id="hideNsfw"> Hide NSFW posts</label>
+  </section>
+
+  <!-- FILTERS -->
+  <section id="tab-filters" class="tab">
+    <label class="opt"><input type="checkbox" id="hideAds"><div><b>Hide promoted posts</b><small>Ads in your feed</small></div></label>
+    <label class="opt"><input type="checkbox" id="hideNsfw"><div><b>Hide NSFW posts</b><small>Posts marked 18+</small></div></label>
+    <label class="opt"><input type="checkbox" id="hideComments"><div><b>Hide comments from muted users</b><small>Not just their posts</small></div></label>
+    <div class="opt">
+      <div class="grow"><b>Hide low-upvote posts</b><small>Feed posts under this score. 0 = off</small></div>
+      <input type="number" id="minScore" class="field num" min="0" step="10">
+    </div>
+    <label class="opt"><input type="checkbox" id="showStub"><div><b>Leave a small “Hidden” line</b><small>So you can still tap Show</small></div></label>
   </section>
 
   <!-- SETTINGS -->
   <section id="tab-settings" class="tab">
-    <div class="row"><span>Check every</span>
-      <select id="interval" class="field">
-        <option value="2">2 minutes</option><option value="5">5 minutes</option><option value="10">10 minutes</option>
-        <option value="15">15 minutes</option><option value="30">30 minutes</option><option value="60">1 hour</option>
-      </select>
-    </div>
     <div class="row"><span>Look</span>
       <select id="theme" class="field"><option value="dark">Dark</option><option value="light">Light</option></select>
     </div>
-    <label class="check"><input type="checkbox" id="alerts"> Pop-up alert when something new shows up</label>
-    <label class="check"><input type="checkbox" id="pageButtons"> Show Mute / Watch buttons on Reddit posts</label>
+    <label class="check"><input type="checkbox" id="pageButtons"> Show Mute buttons on Reddit posts</label>
     <div class="row"><span>Backup</span>
       <div><button id="export" class="btn small">Save backup</button> <button id="import" class="btn small">Load backup</button></div>
       <input type="file" id="importFile" accept=".json" class="hidden">
     </div>
+    <div class="row"><span>Hidden counter</span><button id="resetStats" class="btn small">Reset</button></div>
     <div class="about">
       <div>Reddit Watcher <span id="ver"></span> · by skyDev</div>
       <div class="donate">
@@ -103,10 +75,10 @@
       <div class="btc"><code id="btcAddress">3KTYCLkBbWiJEiszsNtQheNNH8Gmxtk2LE</code> <button id="copyBtc" class="btn small">Copy</button></div>
       <a id="support" href="#">More apps by skyDev</a>
       <details class="tips"><summary>Tips</summary>
-        <p>Stay signed in to reddit.com in this browser. Reddit Watcher reads Reddit the same way you do.</p>
-        <p>Watch <b>Hot posts</b> with <b>Min upvotes</b> to only hear about posts that take off.</p>
-        <p>Use <b>Never include</b> to skip words, like “free trial” when you watch “free”.</p>
-        <p>Hover a post on Reddit for quick Mute and Watch buttons.</p>
+        <p>Hover any post on Reddit for quick <b>Mute</b> buttons. Changed your mind? Hit <b>Undo</b>.</p>
+        <p>Muted words match whole words only: “cat” won't hide “category”.</p>
+        <p>The switch at the top turns everything off for a moment without losing your lists.</p>
+        <p>Nothing leaves your browser. No account, no tracking.</p>
       </details>
     </div>
   </section>

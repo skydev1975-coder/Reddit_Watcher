@@ -1,17 +1,19 @@
 /* Reddit Watcher - on-page styles (kept small and quiet) */
 .rw-hidden { display: none !important; }
 
-.rw-bar {
-  display: flex; gap: 6px; flex-wrap: wrap;
-  padding: 2px 16px 8px; opacity: .35; transition: opacity .15s;
-}
+.rw-bar { display: flex; gap: 6px; flex-wrap: wrap; padding: 2px 16px 8px; opacity: .3; transition: opacity .15s; }
 article:hover .rw-bar, .rw-bar:hover, shreddit-post:hover + .rw-bar { opacity: 1; }
 .rw-chip {
-  font: 500 12px/1 system-ui, "Segoe UI", sans-serif;
-  color: inherit; background: rgba(127,127,127,.14);
-  border: 0; border-radius: 999px; padding: 6px 10px; cursor: pointer;
+  font: 500 12px/1 system-ui, "Segoe UI", sans-serif; color: inherit;
+  background: rgba(127,127,127,.14); border: 0; border-radius: 999px; padding: 6px 10px; cursor: pointer;
 }
 .rw-chip:hover { background: rgba(214,112,58,.22); color: #d6703a; }
+
+.rw-stub {
+  font: 12.5px/1.3 system-ui, "Segoe UI", sans-serif; color: #8a8f95;
+  padding: 6px 16px; margin: 2px 0; border-radius: 8px; background: rgba(127,127,127,.08);
+}
+.rw-stub button { background: none; border: 0; color: #d6703a; font: 600 12.5px system-ui, "Segoe UI", sans-serif; cursor: pointer; padding: 0 0 0 4px; }
 
 .rw-oldlink { color: #888 !important; }
 .rw-oldlink:hover { color: #d6703a !important; }
@@ -24,6 +26,4 @@ article:hover .rw-bar, .rw-bar:hover, shreddit-post:hover + .rw-bar { opacity: 1
   opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s;
 }
 .rw-toast.rw-show { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
-.rw-toast button {
-  background: none; border: 0; color: #e0824f; font: 600 14px system-ui, "Segoe UI", sans-serif; cursor: pointer; padding: 0;
-}
+.rw-toast button { background: none; border: 0; color: #e0824f; font: 600 14px system-ui, "Segoe UI", sans-serif; cursor: pointer; padding: 0; }
