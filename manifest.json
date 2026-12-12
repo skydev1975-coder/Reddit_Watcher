@@ -1,9 +1,9 @@
 {
   "manifest_version": 3,
-  "name": "Reddit Watcher",
-  "short_name": "Reddit Watcher",
-  "version": "3.0.1",
-  "description": "Clean up Reddit: mute subreddits, users and words, hide promoted and NSFW posts, and filter out low-upvote posts.",
+  "name": "Watcher for Reddit",
+  "short_name": "Watcher",
+  "version": "3.1.0",
+  "description": "Clean up Reddit: mute subreddits, users and words, and hide promoted, NSFW and low-upvote posts. Not affiliated with Reddit.",
   "author": "skyDev",
   "homepage_url": "https://antiripple.github.io",
   "icons": {
@@ -13,7 +13,7 @@
     "128": "icons/icon128.png"
   },
   "action": {
-    "default_title": "Reddit Watcher",
+    "default_title": "Watcher for Reddit",
     "default_popup": "popup.html",
     "default_icon": {
       "16": "icons/icon16.png",

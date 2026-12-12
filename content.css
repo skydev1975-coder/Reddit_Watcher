@@ -1,4 +1,4 @@
-/* Reddit Watcher - on-page styles (kept small and quiet) */
+/* Watcher for Reddit - on-page styles (kept small and quiet) */
 .rw-hidden { display: none !important; }
 
 .rw-bar { display: flex; gap: 6px; flex-wrap: wrap; padding: 2px 16px 8px; opacity: .3; transition: opacity .15s; }

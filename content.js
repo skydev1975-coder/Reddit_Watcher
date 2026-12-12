@@ -1,4 +1,4 @@
-// Reddit Watcher - runs on reddit.com. Hides muted posts and comments, adds small Mute buttons.
+// Watcher for Reddit - runs on reddit.com. Hides muted posts and comments, adds small Mute buttons.
 // Everything happens on the page you're viewing. Nothing is sent anywhere.
 (function () {
   let S = RW.DEFAULTS.settings, M = RW.DEFAULTS.mutes;
@@ -176,7 +176,7 @@
 
   // ---------- muting from the page
   async function mute(kind, value, label) {
-    if (!alive()) { toast("Reddit Watcher was updated. Refresh this page."); return; }
+    if (!alive()) { toast("Watcher for Reddit was updated. Refresh this page."); return; }
     const s = await chrome.storage.local.get("mutes");
     const m = Object.assign({ subs: [], users: [], words: [] }, s.mutes);
     if (!m[kind].includes(value)) m[kind].push(value);

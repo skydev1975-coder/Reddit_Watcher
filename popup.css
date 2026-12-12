@@ -1,4 +1,4 @@
-/* Reddit Watcher - calm, easy-to-read theme. One soft accent, no neon. */
+/* Watcher for Reddit - calm, easy-to-read theme. One soft accent, no neon. */
 :root { --r: 8px; }
 body.dark {
   --bg:#1f2124; --panel:#27292d; --field:#2f3236; --border:#3a3d42; --text:#e8e6e3; --sub:#9da1a6;

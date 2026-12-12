@@ -1,7 +1,7 @@
-// Reddit Watcher - shared rules (used by the page script and the popup)
+// Watcher for Reddit - shared rules (used by the page script and the popup)
 // by skyDev / Anti Ripple
 var RW = (function () {
-  const VERSION = "3.0.1";
+  const VERSION = "3.1.0";
   const SUPPORT_URL = "https://antiripple.github.io";
 
   const DEFAULTS = {

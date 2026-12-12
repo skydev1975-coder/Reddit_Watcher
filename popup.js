@@ -1,4 +1,4 @@
-// Reddit Watcher - popup
+// Watcher for Reddit - popup
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 let S = null, pageCount = null;
@@ -85,15 +85,15 @@ async function unmute(kind, v) {
 }
 
 function exportBackup() {
-  const data = { app: "Reddit Watcher", version: RW.VERSION, settings: S.settings, mutes: S.mutes };
+  const data = { app: "Watcher for Reddit", version: RW.VERSION, settings: S.settings, mutes: S.mutes };
   const url = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: "application/json" }));
-  h("a", { href: url, download: "Reddit_Watcher_backup.json" }).click();
+  h("a", { href: url, download: "Watcher_for_Reddit_backup.json" }).click();
   setTimeout(() => URL.revokeObjectURL(url), 2000);
 }
 async function importBackup(file) {
   try {
     const d = JSON.parse(await file.text());
-    if (d.app !== "Reddit Watcher") throw new Error();
+    if (d.app !== "Watcher for Reddit" && d.app !== "Reddit Watcher") throw new Error();
     const m = Object.assign({ subs: [], users: [], words: [] }, d.mutes);
     await put({
       settings: Object.assign({}, RW.DEFAULTS.settings, d.settings),
@@ -104,7 +104,7 @@ async function importBackup(file) {
       }
     });
     flash("Backup loaded");
-  } catch { flash("That file isn't a Reddit Watcher backup"); }
+  } catch { flash("That file isn't a Watcher for Reddit backup"); }
 }
 
 async function askPageCount() {

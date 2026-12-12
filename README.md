@@ -1,4 +1,6 @@
-# Reddit Watcher
+# Watcher for Reddit
+
+_Formerly called Reddit Watcher. Not made by or affiliated with Reddit, Inc._
 
 Clean up Reddit. Mute what you never want to see. Free, no account, nothing leaves your browser.
 Works in Chrome, Edge, Brave, Opera and Firefox, on both new and old Reddit.
@@ -16,12 +18,12 @@ Works in Chrome, Edge, Brave, Opera and Firefox, on both new and old Reddit.
 Opening a post directly always shows it, even if its subreddit is muted.
 
 ## Install (for testing)
-1. Unzip `Reddit_Watcher_v3.0.1.zip`
+1. Unzip `Watcher_for_Reddit_v3.1.0.zip`
 2. Chrome: open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked**, and pick the folder
 3. Firefox: open `about:debugging`, click **This Firefox**, then **Load Temporary Add-on**, and pick `manifest.json`
 
-## Support Reddit Watcher
-Reddit Watcher is free, with no ads and no tracking. If it helps you, you can support it:
+## Support Watcher for Reddit
+Watcher for Reddit is free, with no ads and no tracking. If it helps you, you can support it:
 
 - ☕ [Buy me a coffee](https://buymeacoffee.com/skydev1975n)
 - 💳 [Donate by card](https://square.link/u/V0XEInQx) (secure payment through Square)
@@ -30,7 +32,7 @@ Reddit Watcher is free, with no ads and no tracking. If it helps you, you can su
 The same links are in the extension under **Settings**.
 
 ## Privacy
-Reddit Watcher only reads the Reddit page you're looking at. It doesn't collect, send or sell anything,
+Watcher for Reddit only reads the Reddit page you're looking at. It doesn't collect, send or sell anything,
 and your lists are saved in your own browser. Full policy: [PRIVACY.md](PRIVACY.md).
 
 ---

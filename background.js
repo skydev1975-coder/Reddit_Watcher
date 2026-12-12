@@ -1,4 +1,4 @@
-// Reddit Watcher - background: shows how many posts were hidden on each Reddit tab.
+// Watcher for Reddit - background: shows how many posts were hidden on each Reddit tab.
 chrome.runtime.onMessage.addListener((msg, sender) => {
   if (!msg || msg.type !== "rw-count" || !sender.tab) return;
   const n = msg.count || 0;
