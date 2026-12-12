@@ -29,7 +29,7 @@ Reddit Watcher is free, with no ads and no tracking. If it helps you, you can su
 The same links are in the extension under **Settings**.
 
 ## Privacy
-Everything stays in your browser. Nothing is sent anywhere except Reddit itself.
+Everything stays in your browser. Nothing is sent anywhere except Reddit itself. Full policy: [PRIVACY.md](PRIVACY.md).
 
 ---
 by **skyDev** · [Anti Ripple](https://antiripple.github.io) · Support / more apps
