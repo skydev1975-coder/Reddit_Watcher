@@ -5,6 +5,12 @@ _Formerly called Reddit Watcher. Not made by or affiliated with Reddit, Inc._
 Clean up Reddit. Mute what you never want to see. Free, no account, nothing leaves your browser.
 Works in Chrome, Edge, Brave, Opera and Firefox, on both new and old Reddit.
 
+## Get it
+- **Firefox:** [Watcher for Reddit on Firefox Add-ons](https://addons.mozilla.org/firefox/addon/watcher-for-reddit/)
+- **Chrome, Edge, Brave and Opera:** coming to the Chrome Web Store soon. New developer accounts can only publish
+  2 extensions at first, and I've asked Google to raise the limit. Until then, you can install it in a minute:
+  see [Install by hand](#install-by-hand) below.
+
 ## What it does
 - **Mute subreddits, users and words.** Muted posts vanish from your feeds and r/all
 - **Hide comments from muted users,** not just their posts
@@ -17,10 +23,12 @@ Works in Chrome, Edge, Brave, Opera and Firefox, on both new and old Reddit.
 
 Opening a post directly always shows it, even if its subreddit is muted.
 
-## Install (for testing)
-1. Unzip `Watcher_for_Reddit_v3.1.0.zip`
-2. Chrome: open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked**, and pick the folder
-3. Firefox: open `about:debugging`, click **This Firefox**, then **Load Temporary Add-on**, and pick `manifest.json`
+## Install by hand
+For Chrome, Edge, Brave and Opera, until it's in the Chrome Web Store:
+1. Download `Watcher_for_Reddit_v3.1.0.zip` from the [latest release](https://github.com/skydev1975-coder/Reddit_Watcher/releases/latest) and unzip it. Keep the folder, because the browser loads the extension from it.
+2. Open `chrome://extensions` (`edge://extensions` in Edge), turn on **Developer mode**, click **Load unpacked**, and pick the folder.
+
+Firefox users: install it from [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/watcher-for-reddit/) instead. It updates by itself.
 
 ## Support Watcher for Reddit
 Watcher for Reddit is free, with no ads and no tracking. If it helps you, you can support it:
