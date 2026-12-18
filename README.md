@@ -1,5 +1,7 @@
 # Watcher for Reddit
 
+<a href="https://antiripple.github.io/apps/reddit-watcher.html"><img src="docs/cover.jpg" alt="Watcher for Reddit" width="100%"></a>
+
 _Formerly called Reddit Watcher. Not made by or affiliated with Reddit, Inc._
 
 Clean up Reddit. Mute what you never want to see. Free, no account, nothing leaves your browser.
